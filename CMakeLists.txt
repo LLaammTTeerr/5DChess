@@ -23,6 +23,8 @@ option(FDCHESS_SANITIZE "Build with AddressSanitizer + UndefinedBehaviorSanitize
 
 if(FDCHESS_SANITIZE AND NOT MSVC AND NOT EMSCRIPTEN)
   add_compile_options(-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer)
+  # ASan at -O0 is very slow; -O1 keeps the checks (and assert) and makes the Debug test run several times faster.
+  add_compile_options($<$<CONFIG:Debug>:-O1>)
   add_link_options(-fsanitize=address,undefined)
 endif()
 
