@@ -274,6 +274,14 @@ TEST_CASE("TurnChecklist: promotion in the move text, and an inactive timeline's
   CHECK(found);
 }
 
+TEST_CASE("TurnChecklist: en passant is written as a capture") {
+  auto game = Chess::Core::loadPositionFile(std::string(FDCHESS_GUIDE_DIR) + "/09-special-moves.5dp").makeGame();
+  const CMove takes = move(0, 4, "e5", "d6"); // the black pawn on d5 has just made its double step
+  const auto offered = game->legalMovesFrom(takes.from);
+  REQUIRE(std::find(offered.begin(), offered.end(), takes) != offered.end());
+  CHECK(play::moveText(*game, {takes, false}) == "e5xd6");
+}
+
 TEST_CASE("TurnChecklist: while the other side is to move the rows are theirs and the last turn is ours") {
   auto game = newGame("standard");
   game->makeMove(CMove{Coord{4, 1, 0, 0}, Coord{4, 3, 0, 0}});

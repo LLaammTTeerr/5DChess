@@ -28,6 +28,13 @@ std::optional<Chess::Piece> pieceAt(const Chess::IGame& game, const Coord& c) {
 }
 } // namespace
 
+bool isEnPassant(const Chess::IGame& game, const Chess::Core::Move& move) {
+  const auto mover = pieceAt(game, move.from);
+  // a pawn changing file on its own board onto an empty square (the engine reads the capture from the same geometry)
+  return mover && mover->type == Chess::PieceType::Pawn && move.from.l == move.to.l && move.from.t == move.to.t &&
+         move.from.x != move.to.x && game.boardExists(move.to) && !pieceAt(game, move.to);
+}
+
 std::string moveText(const Chess::IGame& game, const PlayedMove& played) {
   const Coord& from = played.move.from;
   const Coord& to = played.move.to;
@@ -39,7 +46,7 @@ std::string moveText(const Chess::IGame& game, const PlayedMove& played) {
     text += " -> " + boardTitle(to.l, to.t) + " " + square(to);
   } else {
     const auto victim = pieceAt(game, to);
-    text += victim && mover && victim->color != mover->color ? "x" : "-";
+    text += (victim && mover && victim->color != mover->color) || isEnPassant(game, played.move) ? "x" : "-";
     text += square(to);
   }
   if (played.promotes) text += std::string("=") + Chess::pieceSymbol(played.move.promotion);

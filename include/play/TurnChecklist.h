@@ -52,6 +52,9 @@ struct TurnChecklist {
 /// `canSubmit`: the answer of game.canSubmit() when the caller already has it (it is not free).
 TurnChecklist turnChecklist(const Chess::IGame& game, std::optional<bool> canSubmit = std::nullopt);
 
+/// Whether the move, about to be made on `game`, takes en passant: the captured pawn is beside the target square, not on it.
+bool isEnPassant(const Chess::IGame& game, const Chess::Core::Move& move);
+
 /// A move in readable form, as it was played on `game` (its boards still hold the position before the move): "e2-e4", "Ng1xf3",
 /// "e7-e8=Q", and for a move to another board "Ng1 -> L-1 · T3w f3" (ASCII: the UI fonts have no arrows).
 std::string moveText(const Chess::IGame& game, const Chess::Core::PlayedMove& played);

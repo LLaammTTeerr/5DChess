@@ -348,7 +348,8 @@ void PlayScreen::makeMove(const Chess::Core::Move& move, bool delayedCamera) {
   const Chess::Board& target = _game->board(move.to.l, move.to.t);
   const auto mover = source.at(Chess::Position2D(move.from.x, move.from.y));
   const auto victim = target.at(Chess::Position2D(move.to.x, move.to.y));
-  const bool isCapture = mover && victim && victim->color != mover->color;
+  const bool takesTarget = mover && victim && victim->color != mover->color;
+  const bool isCapture = takesTarget || play::isEnPassant(*_game, move);
 
   play::FlightSpec flight;
   if (mover) {
@@ -357,7 +358,7 @@ void PlayScreen::makeMove(const Chess::Core::Move& move, bool delayedCamera) {
                           move.to.y == (mover->color == Chess::PieceColor::PIECEWHITE ? source.dim() - 1 : 0);
     flight.piece = promotes ? play::pieceKey(mover->color, move.promotion) : play::pieceKey(*mover);
   }
-  if (isCapture) flight.victim = play::pieceKey(*victim);
+  if (takesTarget) flight.victim = play::pieceKey(*victim); // en passant: nothing stands on the target square to fade
   flight.from = play::keyOf(move.from);
   flight.fromX = move.from.x;
   flight.fromY = move.from.y;
