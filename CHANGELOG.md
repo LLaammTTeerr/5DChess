@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- En passant counts as a capture: the turn checklist writes "e5xd6" (it said "e5-d6") and the game plays the capture sound.
+
 ## [1.2.0] - 2026-10-07
 
 Playing a turn across many timelines is now manageable.
